@@ -1,0 +1,42 @@
+services:
+  tiktok-live-bot:
+    build: .
+    container_name: tiktok-live-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      DISCORD_CHANNEL_ID: ${DISCORD_CHANNEL_ID}
+      TIKTOK_USERNAME: ${TIKTOK_USERNAME}
+      PING_ROLE_ID: ${PING_ROLE_ID:-0}
+      RECONNECT_DELAY: ${RECONNECT_DELAY:-60}
+      SEND_OFFLINE_MESSAGE: ${SEND_OFFLINE_MESSAGE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      EMBED_COLOR: ${EMBED_COLOR:-0xFE2C55}
+      EMBED_TITLE: ${EMBED_TITLE:-🔴 Now Live on TikTok}
+      EMBED_DESCRIPTION: ${EMBED_DESCRIPTION:-**{username}** just went live. Jump in now before the stream ends.}
+      EMBED_FOOTER: ${EMBED_FOOTER:-TikTok Live Alert}
+      BOT_DISPLAY_NAME: ${BOT_DISPLAY_NAME:-TikTok Watcher}
+      WATCH_BUTTON_LABEL: ${WATCH_BUTTON_LABEL:-Open TikTok Live}
+      EMBED_USE_THUMBNAIL: ${EMBED_USE_THUMBNAIL:-true}
+      EMBED_USE_PREVIEW_IMAGE: ${EMBED_USE_PREVIEW_IMAGE:-false}
+      SHOW_TIMESTAMP: ${SHOW_TIMESTAMP:-true}
+      SHOW_CREATOR_FIELD: ${SHOW_CREATOR_FIELD:-true}
+      SHOW_CATEGORY_FIELD: ${SHOW_CATEGORY_FIELD:-false}
+      SHOW_VIEWER_COUNT: ${SHOW_VIEWER_COUNT:-false}
+      PROFILE_IMAGE_URL: ${PROFILE_IMAGE_URL:-}
+      PREVIEW_IMAGE_URL: ${PREVIEW_IMAGE_URL:-}
+      DEFAULT_CATEGORY: ${DEFAULT_CATEGORY:-Live}
+      DEFAULT_STREAM_TITLE: ${DEFAULT_STREAM_TITLE:-}
+      DEFAULT_VIEWER_COUNT: ${DEFAULT_VIEWER_COUNT:-0}
+      HEALTHCHECK_MAX_AGE: ${HEALTHCHECK_MAX_AGE:-180}
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
